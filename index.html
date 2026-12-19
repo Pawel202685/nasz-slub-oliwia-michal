@@ -227,6 +227,10 @@ a:hover .play{background:var(--tur)}
 .ka{padding-inline:0;padding-bottom:0}
 .ka .gl{padding-inline:max(var(--gut),calc((100% - 1296px)/2))}
 .ka .gl>p{margin-top:10px;max-width:70ch;color:#d3d6da}
+.fn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;max-width:920px;margin-top:22px;padding:18px 22px;border:1px solid #4a4e56;border-radius:6px}
+.fn div{flex:1 1 320px}
+.fn h3{font-size:23px}
+.fn p{margin-top:6px;color:#d3d6da}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
 .ch button{min-height:44px;padding:0 18px;border:1px solid #4a4e56;border-radius:999px;background:none;color:var(--light)}
 .ch button:hover{border-color:#fff}
@@ -485,6 +489,7 @@ body{font-size:16px}
 <div class="gl">
 <h2>Zdjęcia</h2>
 <p>760 zdjęć z całego dnia, od poranka po zabawę do rana. Kliknij zdjęcie, żeby zobaczyć je w dużym rozmiarze. Jednym kliknięciem zmienisz wszystkie na czarno-białe i z powrotem.</p>
+<div class="fn"><div><h3>Wszystkie zdjęcia po retuszu</h3><p>Pełna galeria w dużej rozdzielczości, do oglądania i pobrania, jest w Photonesto. Po otwarciu wpiszcie hasło, które dostaliście od nas.</p></div><a class="btn on" href="https://photo-nina.photonesto.com/g/oliwia-i-michal-the-wedding-story-01082026" target="_blank" rel="noopener">Otwórz galerię</a></div>
 <div class="ko2" role="group" aria-label="Kolor zdjęć"><button type="button" data-bw="0" aria-pressed="true">Kolor</button><button type="button" data-bw="1" aria-pressed="false">Czarno-białe</button></div>
 <div class="ch" data-cel="#zd" role="group" aria-label="Część dnia"><button type="button" data-r="all" aria-pressed="true">Wszystkie</button><button type="button" data-r="rano" aria-pressed="false">Poranek</button><button type="button" data-r="dom" aria-pressed="false">Thunderbird i dom</button><button type="button" data-r="kosciol" aria-pressed="false">Kościół</button><button type="button" data-r="sala" aria-pressed="false">Przyjęcie i pierwszy taniec</button><button type="button" data-r="goscie" aria-pressed="false">Z gośćmi</button><button type="button" data-r="plener" aria-pressed="false">We dwoje</button><button type="button" data-r="zabawa" aria-pressed="false">Zabawa i tort</button></div>
 </div>
@@ -531,7 +536,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const cicho = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* browsers may keep an old copy of this page for a few minutes: compare the version number and reload once */
-const WERSJA = '77dd9eefbb';
+const WERSJA = '0e0f8f02d5';
 const nowsza = async () => {
   try {
     const r = await fetch('wersja.txt?' + Date.now(), {cache: 'no-store'});
